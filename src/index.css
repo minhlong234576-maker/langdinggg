@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #050507;
+  --color-surface: #0c0b10;
+  --color-elevated: #14131b;
+  --color-sakura: #f472b6;
+  --color-sakura-soft: #f9a8d4;
+  --color-sakura-ink: #190913;
+  --color-ivory: #f5f3ef;
+  --color-ink-secondary: #a8a39d;
+  --color-ink-muted: #76716c;
+  --color-status-live: #34d399;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--color-canvas);
+  color: var(--color-ivory);
+}
+
+/* Renaissance editorial serif utility with safe italic descender clearance */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.12;
+  padding-bottom: 0.06em;
+}
+
+/* Native CSS Scroll-Driven Progress Indicator (Modern Web Guidance) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #f5f3ef 0%, #f472b6 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes jv-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: jv-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Frosted museum glass bar (honest web glass approximation) */
+.jv-glass {
+  background: rgba(8, 8, 12, 0.78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .jv-glass {
+    background: #0c0b10;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Tactile button press and pointer-gated hover transitions */
+.jv-btn {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.jv-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jv-plate-hover {
+    transition:
+      transform 280ms var(--ease-out),
+      border-color 220ms ease;
+  }
+
+  .jv-plate-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(244, 114, 182, 0.52);
+  }
+
+  .jv-img-zoom {
+    transition: transform 540ms var(--ease-out);
+  }
+
+  .group:hover .jv-img-zoom {
+    transform: scale(1.038);
+  }
+
+  /* Shopify Winter '26 inspired push-out-pop-in kinetic icon hover */
+  @keyframes jv-push-out-pop-in {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    45% {
+      transform: translate3d(4px, -4px, 0);
+      opacity: 0;
+    }
+    55% {
+      transform: translate3d(-4px, 4px, 0);
+      opacity: 0;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  .jv-btn:hover .jv-kinetic-icon {
+    animation: jv-push-out-pop-in 380ms var(--ease-out);
+  }
+}
+
+/* Architectural dashed guide line (inspired by Shopify Winter '26 data-dashed) */
+.jv-dashed-h {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(245, 243, 239, 0.2) 0px,
+    rgba(245, 243, 239, 0.2) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+  height: 1px;
+}
+
+/* Smooth GPU-friendly Grid-Row Accordion (inspired by Shopify Winter '26) */
+.jv-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms var(--ease-out),
+    opacity 220ms ease;
+}
+
+.jv-accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.jv-accordion-inner {
+  overflow: hidden;
+}
+
+/* Native Modal Dialog Scroll Containment & Backdrop (Modern Web Guidance) */
+dialog.jv-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ivory);
+  max-width: min(94vw, 1120px);
+  max-height: 92dvh;
+  overflow: visible;
+}
+
+dialog.jv-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.jv-dialog::backdrop {
+  background: rgba(3, 3, 5, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.jv-dialog[open] {
+    animation: jv-dialog-in 220ms var(--ease-out) both;
+  }
+
+  @keyframes jv-dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Native CSS Scroll-Driven Scrollytelling (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .jv-story-root {
+      timeline-scope: --jv-beat-1, --jv-beat-2, --jv-beat-3, --jv-beat-4;
+    }
+
+    .jv-story-beat[data-beat="1"] {
+      view-timeline: --jv-beat-1 block;
+    }
+    .jv-story-beat[data-beat="2"] {
+      view-timeline: --jv-beat-2 block;
+    }
+    .jv-story-beat[data-beat="3"] {
+      view-timeline: --jv-beat-3 block;
+    }
+    .jv-story-beat[data-beat="4"] {
+      view-timeline: --jv-beat-4 block;
+    }
+
+    @keyframes jv-story-card-flow {
+      entry 0% {
+        opacity: 0.25;
+        transform: translateY(24px);
+      }
+      entry 82%,
+      exit 18% {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+      exit 100% {
+        opacity: 0.3;
+        transform: translateY(-18px);
+      }
+    }
+
+    .jv-story-card {
+      animation: jv-story-card-flow auto linear both;
+      animation-timeline: view(block);
+    }
+
+    @keyframes jv-plate-focus {
+      entry 10% {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
+      cover 25%,
+      cover 70% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+      exit 85% {
+        opacity: 0;
+        transform: scale(0.97) translateY(-8px);
+      }
+    }
+
+    @keyframes jv-plate-first {
+      cover 0%,
+      cover 65% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+      exit 80% {
+        opacity: 0;
+        transform: scale(0.97) translateY(-8px);
+      }
+    }
+
+    .jv-story-plate {
+      opacity: 0;
+      animation: jv-plate-focus auto linear both;
+    }
+    .jv-story-plate[data-beat="1"] {
+      opacity: 1;
+      animation: jv-plate-first auto linear both;
+      animation-timeline: --jv-beat-1;
+    }
+    .jv-story-plate[data-beat="2"] {
+      animation-timeline: --jv-beat-2;
+    }
+    .jv-story-plate[data-beat="3"] {
+      animation-timeline: --jv-beat-3;
+    }
+    .jv-story-plate[data-beat="4"] {
+      animation-timeline: --jv-beat-4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv-story-card,
+  .jv-story-plate {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Endless Cinema Gallery Banner Marquee (GPU compositor-only, pauses on hover/focus) */
+.jv-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+@keyframes jv-banner-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.jv-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: jv-banner-marquee var(--marquee-duration, 38s) linear infinite;
+}
+
+.jv-marquee-track[data-paused="true"],
+.jv-marquee-viewport:hover .jv-marquee-track,
+.jv-marquee-viewport:focus-within .jv-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jv-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .jv-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #f472b6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
