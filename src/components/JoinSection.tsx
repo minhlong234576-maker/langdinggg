@@ -6,6 +6,7 @@ import {
 } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { SERVER_CONFIG } from '../data/server'
+import { MuseumCorners } from './MuseumCorners'
 
 const JOIN_STEPS = [
   {
@@ -46,25 +47,23 @@ export function JoinSection() {
   return (
     <section
       id="tham-gia"
-      className="border-t border-white/[0.1] bg-[#09080d] py-20 lg:py-28"
+      className="border-t border-white/[0.08] bg-[#050507] py-20 lg:py-28"
     >
-      <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-10">
-        <div className="relative border border-white/25 bg-[#0c0b10] p-6 sm:p-10">
-          <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#f472b6]" />
-          <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#f472b6]" />
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[#f472b6]" />
-          <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r border-b border-[#f472b6]" />
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
+        <div className="jv-frame relative bg-[#0c0b10] p-6 sm:p-10 lg:p-12">
+          <MuseumCorners />
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-5 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight text-[#f5f3ef] sm:text-4xl">
+              <p className="jv-eyebrow">08 · Kết Nối Cộng Đồng · Java &amp; Bedrock</p>
+              <h2 className="jv-section-heading mt-3">
                 Bước vào{' '}
-                <span className="font-editorial text-[1.16em] font-normal text-[#f472b6]">
+                <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">
                   JellyVale
                 </span>{' '}
-                hôm nay
+                hôm nay.
               </h2>
-              <p className="mt-2.5 max-w-[54ch] text-base text-[#a8a39d]">
+              <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-[#a8a39d] sm:text-base">
                 Tham gia máy chủ Discord cộng đồng để nhận thông tin kết nối và bắt đầu chương sinh tồn của riêng bạn.
               </p>
             </div>

@@ -3,14 +3,17 @@ import {
   ArrowRight,
   Cube,
   CubeTransparent,
+  Lightning,
   MagnifyingGlassPlus,
   Polygon,
   UsersThree,
 } from '@phosphor-icons/react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { lazy, Suspense, useCallback, useState } from 'react'
-import { ADMIN_MEMBERS } from '../data/server'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { ADMIN_MEMBERS, ADMIN_SHELF_PRERENDER } from '../data/server'
+import { shouldUsePrerenderMode } from '../utils/deviceTier'
 import type { AdminViewMode } from './AdminScene3D/AdminScene3D'
+import { MuseumCorners } from './MuseumCorners'
 
 const AdminScene3D = lazy(() =>
   import('./AdminScene3D/AdminScene3D').then((m) => ({ default: m.AdminScene3D }))
@@ -29,7 +32,40 @@ export function AdminShowcaseSection({
 }: AdminShowcaseSectionProps) {
   const [viewMode, setViewMode] = useState<AdminViewMode>('solo')
   const [wireframe, setWireframe] = useState(false)
+  const [live3DEnabled, setLive3DEnabled] = useState<boolean>(() => !shouldUsePrerenderMode())
+  const userToggled3DRef = useRef(false)
+  const [nearViewport, setNearViewport] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const sync = () => {
+      if (!userToggled3DRef.current) {
+        setLive3DEnabled(!shouldUsePrerenderMode())
+      }
+    }
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  // Defer downloading the 1.8MB GLB until the user approaches the Admin section
+  useEffect(() => {
+    if (!live3DEnabled || nearViewport) return
+    const node = sectionRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setNearViewport(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '450px 0px' }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [live3DEnabled, nearViewport])
 
   const activeIndex = Math.max(
     0,
@@ -57,16 +93,17 @@ export function AdminShowcaseSection({
   return (
     <section
       id="doi-ngu"
-      className="relative border-t border-white/[0.08] bg-[#050507] py-20 lg:py-28"
+      ref={sectionRef}
+      className="relative border-t border-white/[0.08] bg-[#08070c] py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
         {/* Editorial Monograph Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#f472b6]">
+            <p className="jv-eyebrow">
               05 · Đội Ngũ Quản Trị · Điêu Khắc 3D Blender
             </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#f5f3ef] sm:text-4xl lg:text-5xl">
+            <h2 className="jv-section-heading mt-3">
               Tám gương mặt{' '}
               <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">
                 giữ lửa
@@ -84,96 +121,157 @@ export function AdminShowcaseSection({
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left 7 Cols: Interactive 3D Blender Figurine Stage */}
           <div className="lg:col-span-7">
-            <div className="relative h-[400px] w-full overflow-hidden border border-white/20 bg-[#060609] sm:h-[470px] lg:h-[520px]">
+            <div className="jv-frame relative h-[400px] w-full overflow-hidden sm:h-[470px] lg:h-[520px]">
               {/* Classical 1px museum corner ticks */}
-              <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-3 border-t border-l border-[#f472b6]" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 z-20 h-3 w-3 border-t border-r border-[#f472b6]" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-[#f472b6]" />
-              <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-3 border-r border-b border-[#f472b6]" />
+              <MuseumCorners />
 
-              <Suspense
-                fallback={
+              {live3DEnabled && nearViewport ? (
+                <Suspense
+                  fallback={
+                    <div
+                      role="status"
+                      aria-busy="true"
+                      aria-label="Đang tải mô hình 3D đội ngũ quản trị JellyVale"
+                      className="flex h-full w-full items-center justify-center bg-[#060609]"
+                    >
+                      <img
+                        src={viewMode === 'shelf' ? ADMIN_SHELF_PRERENDER : activeAdmin.portrait}
+                        alt={activeAdmin.alt}
+                        className="h-full w-full object-contain p-4 opacity-85"
+                      />
+                    </div>
+                  }
+                >
+                  <AdminScene3D
+                    activeAdminId={activeAdmin.id}
+                    viewMode={viewMode}
+                    wireframe={wireframe}
+                    onSelectAdmin={handleSelectById}
+                  />
+                </Suspense>
+              ) : (
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#060609]">
                   <div
-                    role="status"
-                    aria-busy="true"
-                    aria-label="Đang tải mô hình 3D đội ngũ quản trị JellyVale"
-                    className="flex h-full w-full items-center justify-center bg-[#060609]"
-                  >
-                    <img
-                      src={activeAdmin.portrait}
-                      alt={activeAdmin.alt}
-                      className="h-64 w-64 animate-pulse object-contain opacity-75"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                    style={{
+                      background: `radial-gradient(circle at 50% 62%, ${activeAdmin.accentHex}2a, transparent 62%)`,
+                    }}
+                  />
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.img
+                      key={viewMode === 'shelf' ? 'shelf-prerender' : activeAdmin.id}
+                      src={viewMode === 'shelf' ? ADMIN_SHELF_PRERENDER : activeAdmin.portrait}
+                      alt={
+                        viewMode === 'shelf'
+                          ? 'Kệ trưng bày 8 tượng quản trị viên 3D Blender của JellyVale'
+                          : activeAdmin.alt
+                      }
+                      decoding="async"
+                      initial={
+                        reduceMotion ? { opacity: 1 } : { opacity: 0, transform: 'scale(0.96)' }
+                      }
+                      animate={{ opacity: 1, transform: 'scale(1)' }}
+                      exit={
+                        reduceMotion ? { opacity: 1 } : { opacity: 0, transform: 'scale(0.98)' }
+                      }
+                      transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                      className={`relative z-10 h-full w-full ${
+                        viewMode === 'shelf'
+                          ? 'object-contain px-2 py-12 sm:p-4'
+                          : 'max-h-[420px] object-contain p-6'
+                      }`}
                     />
-                  </div>
-                }
-              >
-                <AdminScene3D
-                  activeAdminId={activeAdmin.id}
-                  viewMode={viewMode}
-                  wireframe={wireframe}
-                  onSelectAdmin={handleSelectById}
-                />
-              </Suspense>
+                  </AnimatePresence>
+                </div>
+              )}
 
-              {/* Top-left: Solo Turntable vs Full 8-Admin Shelf Switcher */}
-              <div
-                role="group"
-                aria-label="Chế độ xem mô hình 3D đội ngũ"
-                className="jv-glass absolute top-3.5 left-3.5 z-20 flex items-center gap-1 rounded-full p-1"
-              >
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'solo'}
-                  onClick={() => setViewMode('solo')}
-                  className={`jv-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
-                    viewMode === 'solo'
-                      ? 'bg-[#f5f3ef] text-[#050507]'
-                      : 'text-[#a8a39d] hover:text-[#f5f3ef]'
-                  }`}
+              {/* Top Overlay Row: View Switcher + Wireframe / Opt-in Live 3D (Zero overlap on 360px+ mobile) */}
+              <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-3.5 sm:top-3.5">
+                <div
+                  role="group"
+                  aria-label="Chế độ xem mô hình 3D đội ngũ"
+                  className="jv-glass pointer-events-auto flex items-center gap-1 rounded-full p-1"
                 >
-                  <Cube size={13} weight={viewMode === 'solo' ? 'fill' : 'regular'} aria-hidden="true" />
-                  <span>Cận cảnh 360°</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'shelf'}
-                  onClick={() => setViewMode('shelf')}
-                  className={`jv-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
-                    viewMode === 'shelf'
-                      ? 'bg-[#f5f3ef] text-[#050507]'
-                      : 'text-[#a8a39d] hover:text-[#f5f3ef]'
-                  }`}
-                >
-                  <UsersThree size={13} weight={viewMode === 'shelf' ? 'fill' : 'regular'} aria-hidden="true" />
-                  <span>Đội hình {ADMIN_MEMBERS.length} Admin</span>
-                </button>
+                  <button
+                    type="button"
+                    aria-pressed={viewMode === 'solo'}
+                    onClick={() => setViewMode('solo')}
+                    className={`jv-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium sm:px-3 ${
+                      viewMode === 'solo'
+                        ? 'bg-[#f5f3ef] text-[#050507]'
+                        : 'text-[#a8a39d] hover:text-[#f5f3ef]'
+                    }`}
+                  >
+                    <Cube size={13} weight={viewMode === 'solo' ? 'fill' : 'regular'} aria-hidden="true" />
+                    <span className="sm:hidden">Cận cảnh</span>
+                    <span className="hidden sm:inline">Cận cảnh 360°</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={viewMode === 'shelf'}
+                    onClick={() => setViewMode('shelf')}
+                    className={`jv-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium sm:px-3 ${
+                      viewMode === 'shelf'
+                        ? 'bg-[#f5f3ef] text-[#050507]'
+                        : 'text-[#a8a39d] hover:text-[#f5f3ef]'
+                    }`}
+                  >
+                    <UsersThree size={13} weight={viewMode === 'shelf' ? 'fill' : 'regular'} aria-hidden="true" />
+                    <span className="sm:hidden">Đội hình</span>
+                    <span className="hidden sm:inline">Đội hình {ADMIN_MEMBERS.length} Admin</span>
+                  </button>
+                </div>
+
+                {live3DEnabled ? (
+                  <button
+                    type="button"
+                    aria-pressed={wireframe}
+                    aria-label="Bật tắt khung lưới Blender 3D"
+                    onClick={() => setWireframe((w) => !w)}
+                    className={`jv-glass jv-btn pointer-events-auto inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
+                      wireframe
+                        ? 'border-[#f472b6] bg-[#f472b6]/20 text-[#f472b6]'
+                        : 'text-[#a8a39d] hover:text-[#f5f3ef]'
+                    }`}
+                  >
+                    <Polygon size={14} weight="bold" aria-hidden="true" />
+                    <span className="hidden sm:inline">Lưới 3D</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      userToggled3DRef.current = true
+                      setNearViewport(true)
+                      setLive3DEnabled(true)
+                    }}
+                    className="jv-glass jv-btn pointer-events-auto inline-flex h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-[#f5f3ef] hover:border-[#f472b6]/60"
+                  >
+                    <Cube size={14} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
+                    <span>Xoay 3D</span>
+                  </button>
+                )}
               </div>
-
-              {/* Top-right: Blender Wireframe Toggle */}
-              <button
-                type="button"
-                aria-pressed={wireframe}
-                aria-label="Bật tắt khung lưới Blender 3D"
-                onClick={() => setWireframe((w) => !w)}
-                className={`jv-glass jv-btn absolute top-3.5 right-3.5 z-20 inline-flex h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
-                  wireframe
-                    ? 'border-[#f472b6] bg-[#f472b6]/20 text-[#f472b6]'
-                    : 'text-[#a8a39d] hover:text-[#f5f3ef]'
-                }`}
-              >
-                <Polygon size={14} weight="bold" aria-hidden="true" />
-                <span className="hidden sm:inline">Lưới 3D</span>
-              </button>
 
               {/* Bottom Stage Bar: Interaction Hint + Studio Portrait Lightbox */}
               <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 border border-white/15 bg-[#050507]/85 px-3 py-1.5 text-[11px] text-[#a8a39d] backdrop-blur-md">
-                  <CubeTransparent size={13} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
-                  <span>
-                    {viewMode === 'solo'
-                      ? 'Kéo xoay 360° quanh tượng mô hình'
-                      : 'Nhấn trực tiếp vào từng tượng trên kệ để chọn'}
-                  </span>
+                  {live3DEnabled ? (
+                    <>
+                      <CubeTransparent size={13} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
+                      <span>
+                        {viewMode === 'solo'
+                          ? 'Kéo xoay 360° quanh tượng mô hình'
+                          : 'Nhấn trực tiếp vào từng tượng trên kệ để chọn'}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Lightning size={13} weight="fill" className="text-[#f472b6]" aria-hidden="true" />
+                      <span>Chế độ ảnh render sẵn siêu mượt · Nhấn Xoay 3D để tương tác</span>
+                    </>
+                  )}
                 </div>
 
                 <button

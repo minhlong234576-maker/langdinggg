@@ -57,6 +57,7 @@ export interface StoryChapter {
   metricValue: string
   image: string
   imageAlt: string
+  prerenderImage: string
 }
 
 export const STORY_CHAPTERS: StoryChapter[] = [
@@ -73,6 +74,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     metricValue: 'Java & Bedrock',
     image: '/media/spawn-plaza.jpg',
     imageAlt: 'Quảng trường trung tâm JellyVale lúc hoàng hôn với đèn lồng và khinh khí cầu',
+    prerenderImage: '/media/prerender/hero-overview.jpg',
   },
   {
     id: 'chuong-2',
@@ -87,6 +89,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     metricValue: 'Đại Thụ Cổ Đại',
     image: '/media/world-sakura-tree.jpg',
     imageAlt: 'Đại thụ hoa anh đào khổng lồ phát sáng giữa bầu trời đêm JellyVale',
+    prerenderImage: '/media/prerender/hero-world-tree.jpg',
   },
   {
     id: 'chuong-3',
@@ -101,6 +104,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     metricValue: 'Y: 125 Tầng Mây',
     image: '/media/sky-airships.jpg',
     imageAlt: 'Các khinh khí cầu hoa anh đào lơ lửng trên cao trong ánh hoàng hôn vàng',
+    prerenderImage: '/media/prerender/hero-sky-airship.jpg',
   },
   {
     id: 'chuong-4',
@@ -115,6 +119,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     metricValue: '20.0 TPS Liên Tục',
     image: '/media/aurora-night.jpg',
     imageAlt: 'Bầu trời đêm bắc cực quang soi bóng xuống quảng trường và tháp anh đào',
+    prerenderImage: '/media/prerender/hero-beacon-plaza.jpg',
   },
 ]
 
@@ -190,6 +195,8 @@ export const LANDMARKS_3D: Landmark3D[] = [
     targetPos: [2.2, 2.5, 2.2],
   },
 ]
+
+export const ADMIN_SHELF_PRERENDER = '/media/prerender/admins-shelf.jpg'
 
 export const ADMIN_MEMBERS: AdminMember[] = [
   {

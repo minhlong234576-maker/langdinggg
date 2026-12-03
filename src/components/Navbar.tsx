@@ -1,6 +1,7 @@
 import {
   Cube,
   DiscordLogo,
+  FlowerLotus,
   List,
   MagnifyingGlass,
   X,
@@ -9,15 +10,22 @@ import { useState } from 'react'
 import { SERVER_CONFIG, SIDEBAR_ITEMS } from '../data/server'
 
 interface NavbarProps {
+  petalsEnabled: boolean
+  onTogglePetals: () => void
   onOpenSearch: () => void
   onJump: (id: string) => void
 }
 
-export function Navbar({ onOpenSearch, onJump }: NavbarProps) {
+export function Navbar({
+  petalsEnabled,
+  onTogglePetals,
+  onOpenSearch,
+  onJump,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.1] bg-[#050507]/85 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-[64px] w-full items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-5 sm:gap-7">
           <button
@@ -42,7 +50,22 @@ export function Navbar({ onOpenSearch, onJump }: NavbarProps) {
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            aria-pressed={petalsEnabled}
+            aria-label={petalsEnabled ? 'Tắt hiệu ứng hoa anh đào rơi' : 'Bật hiệu ứng hoa anh đào rơi'}
+            onClick={onTogglePetals}
+            className={`jv-btn inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium ${
+              petalsEnabled
+                ? 'border-[#f472b6]/45 bg-[#f472b6]/12 text-[#f472b6]'
+                : 'border-white/15 bg-white/[0.03] text-[#a8a39d] hover:text-[#f5f3ef]'
+            }`}
+          >
+            <FlowerLotus size={15} weight={petalsEnabled ? 'fill' : 'regular'} aria-hidden="true" />
+            <span className="hidden md:inline">Hoa rơi</span>
+          </button>
+
           <a
             href={SERVER_CONFIG.discordUrl}
             target="_blank"

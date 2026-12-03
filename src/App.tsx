@@ -8,12 +8,14 @@ import { HeroSection } from './components/HeroSection'
 import { JoinSection } from './components/JoinSection'
 import { LightboxDialog, type LightboxPhoto } from './components/LightboxDialog'
 import { Navbar } from './components/Navbar'
+import { SakuraPetalRain } from './components/SakuraPetalRain'
 import { SearchPaletteDialog } from './components/SearchPaletteDialog'
 import { VideoCodexSection } from './components/VideoCodexSection'
 import { ADMIN_MEMBERS, SIDEBAR_ITEMS, type GalleryItem } from './data/server'
 
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
+  const [petalsEnabled, setPetalsEnabled] = useState(true)
   const [activeSectionId, setActiveSectionId] = useState('top')
   const [selectedAdminId, setSelectedAdminId] = useState(ADMIN_MEMBERS[0].id)
   const [lightboxPhotos, setLightboxPhotos] = useState<LightboxPhoto[]>([])
@@ -21,10 +23,11 @@ export default function App() {
   const progressRef = useRef<HTMLDivElement>(null)
   const lenisRef = useRef<Lenis | null>(null)
 
-  // Silky Lenis inertial scrolling
+  // Silky Lenis inertial scrolling on desktop fine-pointer only (preserve native 120Hz touch scroll on mobile)
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) return
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
+    if (reduceMotion || isTouchDevice) return
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -151,8 +154,11 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] bg-[#050507] text-[#f5f3ef]">
       <div ref={progressRef} aria-hidden="true" className="scroll-progress-bar" />
+      <SakuraPetalRain enabled={petalsEnabled} />
 
       <Navbar
+        petalsEnabled={petalsEnabled}
+        onTogglePetals={() => setPetalsEnabled((prev) => !prev)}
         onOpenSearch={() => setSearchOpen(true)}
         onJump={handleJumpToSection}
       />

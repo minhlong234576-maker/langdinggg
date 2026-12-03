@@ -1,8 +1,10 @@
 import {
   ArrowDownRight,
   Compass,
+  Cube,
   DiscordLogo,
   HandGrabbing,
+  Lightning,
   MoonStars,
   Path,
   Polygon,
@@ -18,7 +20,9 @@ import {
   type Landmark3D,
   type LightingPreset,
 } from '../data/server'
+import { shouldUsePrerenderMode } from '../utils/deviceTier'
 import type { RenderStyleMode } from './JellyValeScene/JellyValeScene'
+import { MuseumCorners } from './MuseumCorners'
 import { VitruvianGrid } from './VitruvianGrid'
 
 const JellyValeScene = lazy(() =>
@@ -60,7 +64,20 @@ export function HeroSection({
   const [scrollStoryActive, setScrollStoryActive] = useState(true)
   const [manualLighting, setManualLighting] = useState<LightingPreset | null>(null)
   const [renderMode, setRenderMode] = useState<RenderStyleMode>('pbr')
+  const [live3DEnabled, setLive3DEnabled] = useState<boolean>(() => !shouldUsePrerenderMode())
+  const userToggled3DRef = useRef(false)
   const [burstCount, setBurstCount] = useState(0)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)')
+    const sync = () => {
+      if (!userToggled3DRef.current) {
+        setLive3DEnabled(!shouldUsePrerenderMode())
+      }
+    }
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
   const [supportsNativeTimeline] = useState<boolean>(() => detectNativeScrollTimeline())
   const reduceMotion = useReducedMotion()
 
@@ -165,34 +182,71 @@ export function HeroSection({
             }`}
           >
             {/* Classical 1px gallery corner crosshairs */}
-            <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-3 border-t border-l border-[#f472b6]" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 z-20 h-3 w-3 border-t border-r border-[#f472b6]" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-[#f472b6]" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-3 border-r border-b border-[#f472b6]" />
+            <MuseumCorners />
 
-            <Suspense
-              fallback={
+            {live3DEnabled ? (
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-busy="true"
+                    aria-label="Đang tải mô hình 3D JellyVale"
+                    className="relative h-full w-full overflow-hidden bg-[#060609]"
+                  >
+                    <img
+                      src={activeChapter.prerenderImage}
+                      alt={activeChapter.imageAlt}
+                      fetchPriority="high"
+                      className="h-full w-full object-cover opacity-85"
+                    />
+                  </div>
+                }
+              >
+                <JellyValeScene
+                  activeLandmark={activeChapter.landmarkId}
+                  lightingPreset={effectiveLighting}
+                  renderMode={renderMode}
+                  burstSignal={burstCount}
+                  scrollProgressRef={scrollProgressRef}
+                  scrollStoryActive={scrollStoryActive}
+                  onSelectLandmark={handleSelect3DLandmark}
+                  onUserOrbitStart={handleUserOrbitStart}
+                />
+              </Suspense>
+            ) : (
+              <div className="relative h-full w-full overflow-hidden bg-[#060609]">
+                {STORY_CHAPTERS.map((chapter, idx) => {
+                  const isCurrent = idx === activeChapterIdx
+                  return (
+                    <img
+                      key={chapter.id}
+                      src={chapter.prerenderImage}
+                      alt={chapter.imageAlt}
+                      fetchPriority={idx === 0 ? 'high' : 'low'}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${
+                        isCurrent
+                          ? 'scale-100 opacity-100'
+                          : 'pointer-events-none scale-[1.04] opacity-0'
+                      }`}
+                    />
+                  )
+                })}
                 <div
-                  role="status"
-                  aria-busy="true"
-                  aria-label="Đang tải mô hình 3D JellyVale"
-                  className="flex h-full w-full items-center justify-center bg-[#060609]"
-                >
-                  <div className="h-40 w-40 animate-pulse rounded-full bg-[#f472b6]/15 blur-2xl" />
-                </div>
-              }
-            >
-              <JellyValeScene
-                activeLandmark={activeChapter.landmarkId}
-                lightingPreset={effectiveLighting}
-                renderMode={renderMode}
-                burstSignal={burstCount}
-                scrollProgressRef={scrollProgressRef}
-                scrollStoryActive={scrollStoryActive}
-                onSelectLandmark={handleSelect3DLandmark}
-                onUserOrbitStart={handleUserOrbitStart}
-              />
-            </Suspense>
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                  style={{
+                    background:
+                      effectiveLighting === 'sunset'
+                        ? 'radial-gradient(circle at 75% 22%, rgba(251, 146, 60, 0.24), transparent 62%)'
+                        : effectiveLighting === 'dawn'
+                          ? 'radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.22), transparent 62%)'
+                          : 'radial-gradient(circle at 50% 18%, rgba(168, 85, 247, 0.16), transparent 64%)',
+                  }}
+                />
+              </div>
+            )}
 
             {/* Top-left Chapter Status & Free-Orbit Handoff */}
             <div className="pointer-events-none absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2">
@@ -201,7 +255,8 @@ export function HeroSection({
                   <>
                     <Path size={13} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
                     <span className="font-mono text-[11px]">
-                      {activeChapter.step}/04 · {activeChapter.chapterLabel}
+                      {activeChapter.step}/04
+                      <span className="hidden sm:inline"> · {activeChapter.chapterLabel}</span>
                     </span>
                   </>
                 ) : (
@@ -229,7 +284,7 @@ export function HeroSection({
               )}
             </div>
 
-            {/* Top-right Atmosphere Lighting & Blender Wireframe Switcher */}
+            {/* Top-right Atmosphere Lighting & 3D Mode Switcher */}
             <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5">
               <div
                 role="group"
@@ -258,22 +313,36 @@ export function HeroSection({
                 })}
               </div>
 
-              <button
-                type="button"
-                aria-pressed={renderMode === 'wireframe'}
-                aria-label="Bật tắt chế độ khung lưới Blender 3D"
-                onClick={() =>
-                  setRenderMode((prev) => (prev === 'pbr' ? 'wireframe' : 'pbr'))
-                }
-                className={`jv-glass jv-btn inline-flex h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
-                  renderMode === 'wireframe'
-                    ? 'border-[#f472b6] bg-[#f472b6]/20 text-[#f472b6]'
-                    : 'text-[#a8a39d] hover:text-[#f5f3ef]'
-                }`}
-              >
-                <Polygon size={14} weight="bold" aria-hidden="true" />
-                <span className="hidden md:inline">Lưới 3D</span>
-              </button>
+              {live3DEnabled ? (
+                <button
+                  type="button"
+                  aria-pressed={renderMode === 'wireframe'}
+                  aria-label="Bật tắt chế độ khung lưới Blender 3D"
+                  onClick={() =>
+                    setRenderMode((prev) => (prev === 'pbr' ? 'wireframe' : 'pbr'))
+                  }
+                  className={`jv-glass jv-btn inline-flex h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
+                    renderMode === 'wireframe'
+                      ? 'border-[#f472b6] bg-[#f472b6]/20 text-[#f472b6]'
+                      : 'text-[#a8a39d] hover:text-[#f5f3ef]'
+                  }`}
+                >
+                  <Polygon size={14} weight="bold" aria-hidden="true" />
+                  <span className="hidden md:inline">Lưới 3D</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    userToggled3DRef.current = true
+                    setLive3DEnabled(true)
+                  }}
+                  className="jv-glass jv-btn inline-flex h-[34px] items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#f5f3ef] hover:border-[#f472b6]/60"
+                >
+                  <Cube size={14} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
+                  <span>Bật 3D</span>
+                </button>
+              )}
             </div>
 
             {/* Bottom Controls: Single-line Chapter Stepper + Petal Gust + Synchronized Museum Photo Plate */}
@@ -307,14 +376,21 @@ export function HeroSection({
                   })}
                 </nav>
 
-                <button
-                  type="button"
-                  onClick={() => setBurstCount((c) => c + 1)}
-                  className="jv-glass jv-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium text-[#f5f3ef] hover:border-[#f472b6]/60"
-                >
-                  <Wind size={13} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
-                  <span>Thổi cánh hoa</span>
-                </button>
+                {live3DEnabled ? (
+                  <button
+                    type="button"
+                    onClick={() => setBurstCount((c) => c + 1)}
+                    className="jv-glass jv-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium text-[#f5f3ef] hover:border-[#f472b6]/60"
+                  >
+                    <Wind size={13} weight="bold" className="text-[#f472b6]" aria-hidden="true" />
+                    <span>Thổi cánh hoa</span>
+                  </button>
+                ) : (
+                  <span className="jv-glass inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-medium text-[#a8a39d]">
+                    <Lightning size={12} weight="fill" className="text-[#f472b6]" aria-hidden="true" />
+                    <span>Render sẵn · 60fps</span>
+                  </span>
+                )}
               </div>
 
               {/* Synchronized Real Shader Plate matching active chapter */}
@@ -369,7 +445,7 @@ export function HeroSection({
               transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
               className="flex flex-col items-start"
             >
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#f472b6]">
+              <p className="jv-eyebrow">
                 Ấn Bản Mùa ’26 · Java &amp; Bedrock
               </p>
 

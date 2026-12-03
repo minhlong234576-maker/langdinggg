@@ -9,6 +9,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { CODEX_TABS, SERVER_CONFIG } from '../data/server'
 import { EcosystemConstellation } from './EcosystemConstellation'
+import { MuseumCorners } from './MuseumCorners'
 
 /* Interactive feature demonstration prompts inspired by Shopify Winter '26 Sidekick prompt cards */
 const SERVER_DEMOS = [
@@ -75,26 +76,30 @@ export function VideoCodexSection() {
   return (
     <section
       id="tinh-nang"
-      className="border-t border-white/[0.1] bg-[#09080d] py-20 lg:py-28"
+      className="border-t border-white/[0.08] bg-[#050507] py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-[#f5f3ef] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-            Hệ thống sinh tồn{' '}
-            <span className="font-editorial text-[1.16em] font-normal text-[#f472b6]">
-              tinh gọn
-            </span>{' '}
-            cho mọi thiết bị
-          </h2>
-          <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#a8a39d]">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
+          <div>
+            <p className="jv-eyebrow">06 · Hệ Thống Sinh Tồn · 20.0 TPS</p>
+            <h2 className="jv-section-heading mt-3">
+              Hệ thống sinh tồn{' '}
+              <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">
+                tinh gọn
+              </span>{' '}
+              cho mọi thiết bị.
+            </h2>
+          </div>
+          <p className="max-w-[44ch] text-sm leading-relaxed text-[#a8a39d] sm:text-base">
             Giữ trọn cảm giác Minecraft nguyên bản nhưng mượt mà 20.0 TPS trên cả PC Java lẫn điện thoại Bedrock.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Left: Real Server Video Cinema Plate */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden border border-white/[0.14] bg-[#050507]">
+            <div className="jv-frame relative overflow-hidden">
+              <MuseumCorners />
               <div className="relative aspect-video w-full bg-[#050507]">
                 <video
                   ref={videoRef}

@@ -10,7 +10,7 @@ export function EditionSidebar({ activeSectionId, onJump }: EditionSidebarProps)
   return (
     <aside
       aria-label="Mục lục ấn bản JellyVale"
-      className="fixed top-[64px] bottom-0 left-0 z-30 hidden w-[224px] flex-col justify-between border-r border-white/[0.1] bg-[#050507]/90 px-6 py-7 backdrop-blur-md xl:flex"
+      className="fixed top-[64px] bottom-0 left-0 z-30 hidden w-[224px] flex-col justify-between border-r border-white/[0.08] bg-[#050507]/90 px-6 py-7 backdrop-blur-md xl:flex"
     >
       <div>
         <button

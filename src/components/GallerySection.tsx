@@ -59,19 +59,20 @@ export function GallerySection({ onSelectItem }: GallerySectionProps) {
   return (
     <section
       id="thu-vien"
-      className="border-t border-white/[0.1] bg-[#050507] py-20 lg:py-28"
+      className="border-t border-white/[0.08] bg-[#08070c] py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-bold tracking-tight text-[#f5f3ef] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            <p className="jv-eyebrow">07 · Thư Viện Cộng Đồng · Triển Lãm Ảnh</p>
+            <h2 className="jv-section-heading mt-3">
               Nhật ký{' '}
-              <span className="font-editorial text-[1.16em] font-normal text-[#f472b6]">
+              <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">
                 khung hình
               </span>{' '}
-              cộng đồng
+              cộng đồng.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#a8a39d]">
+            <p className="mt-3 text-sm leading-relaxed text-[#a8a39d] sm:text-base">
               Dải ảnh chuyển động liên tục lưu giữ từng khoảnh khắc trong JellyVale. Di chuột để dừng và nhấp để xem toàn màn hình.
             </p>
           </div>
@@ -93,7 +94,7 @@ export function GallerySection({ onSelectItem }: GallerySectionProps) {
                     onClick={() => setSpeedId(opt.id)}
                     className={`jv-btn rounded-full px-3 py-1.5 text-xs font-medium ${
                       active
-                        ? 'bg-[#f472b6] text-[#190913]'
+                        ? 'bg-[#f5f3ef] text-[#050507]'
                         : 'text-[#a8a39d] hover:text-[#f5f3ef]'
                     }`}
                   >

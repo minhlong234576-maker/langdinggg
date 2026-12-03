@@ -5,7 +5,9 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  /* Layer 1: Primitive Palette Tokens */
   --color-canvas: #050507;
+  --color-band: #08070c;
   --color-surface: #0c0b10;
   --color-elevated: #14131b;
   --color-sakura: #f472b6;
@@ -19,9 +21,44 @@
 
 :root {
   color-scheme: dark;
+  /* Layer 2: Semantic Surface, Border & Motion Tokens */
+  --surface-canvas: var(--color-canvas);
+  --surface-band: var(--color-band);
+  --surface-plate: var(--color-surface);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-plate: rgba(255, 255, 255, 0.14);
+  --border-frame: rgba(255, 255, 255, 0.22);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Layer 3: Unified Editorial Component Utilities */
+.jv-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-sakura);
+}
+
+.jv-section-heading {
+  font-size: clamp(1.875rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ivory);
+}
+
+.jv-plate {
+  border: 1px solid var(--border-plate);
+  background-color: var(--surface-plate);
+}
+
+.jv-frame {
+  border: 1px solid var(--border-frame);
+  background-color: #060609;
 }
 
 html {

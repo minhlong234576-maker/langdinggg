@@ -3,7 +3,7 @@ import { SERVER_CONFIG } from '../data/server'
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.1] bg-[#050507] py-12">
+    <footer className="border-t border-white/[0.08] bg-[#050507] py-12">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
         <div className="flex items-center gap-3">
           <span className="flex h-7 w-7 items-center justify-center border border-white/25 bg-white/[0.05] text-[#f5f3ef]">
