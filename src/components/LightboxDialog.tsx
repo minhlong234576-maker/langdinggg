@@ -98,9 +98,9 @@ export function LightboxDialog({
       {activePhoto && (
         <div className="flex flex-col overflow-hidden border border-white/20 bg-[#0c0b10] shadow-2xl">
           <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-            <h1 id={titleId} className="truncate text-base font-semibold text-[#f5f3ef]">
+            <h2 id={titleId} className="truncate text-base font-semibold text-[#f5f3ef]">
               {activePhoto.title}
-            </h1>
+            </h2>
 
             <div className="flex items-center gap-2">
               {photos.length > 1 && currentIndex !== null && (

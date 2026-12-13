@@ -101,7 +101,7 @@ export function AdminShowcaseSection({
         <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="jv-eyebrow">
-              05 · Đội Ngũ Quản Trị · Điêu Khắc 3D Blender
+              02 · Đội Ngũ Quản Trị · Điêu Khắc 3D Blender
             </p>
             <h2 className="jv-section-heading mt-3">
               Tám gương mặt{' '}

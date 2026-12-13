@@ -81,7 +81,7 @@ export function VideoCodexSection() {
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="jv-eyebrow">06 · Hệ Thống Sinh Tồn · 20.0 TPS</p>
+            <p className="jv-eyebrow">03 · Hệ Thống Sinh Tồn · 20.0 TPS</p>
             <h2 className="jv-section-heading mt-3">
               Hệ thống sinh tồn{' '}
               <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">

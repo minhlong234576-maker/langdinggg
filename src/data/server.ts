@@ -129,15 +129,121 @@ export interface SidebarSectionItem {
   label: string
 }
 
+export type AcousticHubZoneId =
+  | 'overview'
+  | 'acoustic-stage'
+  | 'plaza'
+  | 'tea-house'
+  | 'shop'
+  | 'utility'
+  | 'spawn-gate'
+
+export interface AcousticHubZone {
+  id: AcousticHubZoneId
+  step: string
+  label: string
+  title: string
+  joinCta: string
+  coordinates: string
+  summary: string
+  cameraPos: [number, number, number]
+  targetPos: [number, number, number]
+}
+
+export const ACOUSTIC_HUB_ZONES: AcousticHubZone[] = [
+  {
+    id: 'overview',
+    step: '01',
+    label: 'Toàn cảnh',
+    title: 'Chào mừng đến với JellyVale Acoustic Hub',
+    joinCta: 'Vào máy chủ ngay hôm nay — cùng bạn bè xây thị trấn mơ ước và tận hưởng đêm nhạc hoa anh đào!',
+    coordinates: 'Java 1.21+ & Bedrock',
+    summary:
+      'Quần thể kiến trúc Nhật Bản cổ điển kết hợp phòng trà acoustic, mái chùa nhiều tầng uốn cong, 16 cây hoa anh đào 3D và hai hồ hoa súng đối xứng.',
+    cameraPos: [13.5, 10.2, 14.5],
+    targetPos: [0, 1.2, -0.8],
+  },
+  {
+    id: 'acoustic-stage',
+    step: '02',
+    label: 'Sân khấu Acoustic',
+    title: 'Sân Khấu Acoustic & Đại Sảnh 3 Tầng',
+    joinCta: 'Ghé Discord nhận địa chỉ kết nối và cùng tụ họp quẩy nhạc mỗi tối cuối tuần tại sân khấu trung tâm!',
+    coordinates: 'Trung tâm phía Bắc',
+    summary:
+      'Sân khấu 3 bậc với phông nền kính tím-hồng-magenta phát sáng, Jukebox, Note Block và đại sảnh mái Nhật 3 tầng phía Bắc.',
+    cameraPos: [4.2, 3.8, 2.2],
+    targetPos: [0, 1.1, -5.2],
+  },
+  {
+    id: 'plaza',
+    step: '03',
+    label: 'Quảng trường',
+    title: 'Quảng Trường Bát Giác & Đài Phun Nước',
+    joinCta: 'Tham gia cộng đồng JellyVale để lập Team sinh tồn và bắt đầu hành trình ngay tại quảng trường anh đào!',
+    coordinates: 'Tâm quảng trường',
+    summary:
+      'Quảng trường trung tâm lát đá bát giác, đài phun nước hoa anh đào, ghế gỗ nghỉ chân và Lầu ngắm hoa đối xứng phía Đông Bắc.',
+    cameraPos: [6.8, 4.8, 7.2],
+    targetPos: [0, 0.5, 0],
+  },
+  {
+    id: 'tea-house',
+    step: '04',
+    label: 'Khu Trà Đạo',
+    title: 'Trà Thất Nhật Bản 2 Tầng',
+    joinCta: 'Mời bạn bè vào chơi cùng — dừng chân thưởng trà, trò chuyện và chill nhẹ sau giờ học và làm việc!',
+    coordinates: 'Phân khu phía Đông',
+    summary:
+      'Phòng trà mái Nhật 2 tầng phía Đông với quầy trà, ấm nước, bàn ghế tatami, cửa sổ giấy shoji và hiên gỗ ấm ánh đèn lồng.',
+    cameraPos: [1.5, 4.4, 5.8],
+    targetPos: [6.8, 0.9, 0],
+  },
+  {
+    id: 'shop',
+    step: '05',
+    label: 'Khu Cửa Hàng',
+    title: 'Phố Giao Thương & Cửa Hàng',
+    joinCta: 'Gia nhập ngay để mở cửa hàng riêng, trao đổi vật phẩm tự do và chinh phục bảng xếp hạng kinh tế!',
+    coordinates: 'Phân khu phía Tây',
+    summary:
+      'Khu giao dịch mái Nhật 2 tầng phía Tây gồm 4 quầy trao đổi vật phẩm, rương kho, kệ sách và đèn nốt nhạc treo.',
+    cameraPos: [-1.5, 4.4, 5.8],
+    targetPos: [-6.8, 0.9, 0],
+  },
+  {
+    id: 'utility',
+    step: '06',
+    label: 'Cổng Warp',
+    title: 'Khu Tiện Ích & Cổng Warp Tím',
+    joinCta: 'Bước qua cổng dịch chuyển để khám phá các vùng đất sinh tồn rộng lớn trên cả PC lẫn điện thoại!',
+    coordinates: 'Phân khu Tây Bắc',
+    summary:
+      'Cổng Warp Crying Obsidian phát sáng tím phía Tây Bắc cùng 3 bệ NPC (Warp, Nhiệm vụ, Hỗ trợ) và bệ Hologram trung tâm.',
+    cameraPos: [-2.2, 4.6, -1.4],
+    targetPos: [-7.4, 0.9, -7.2],
+  },
+  {
+    id: 'spawn-gate',
+    step: '07',
+    label: 'Cổng Spawn & Hồ',
+    title: 'Cổng Spawn Nhật Bản & Hồ Hoa Súng',
+    joinCta: 'Cánh cổng JellyVale luôn rộng mở — vào Discord ngay để nhận hướng dẫn tham gia trong 30 giây!',
+    coordinates: 'Lối vào phía Nam',
+    summary:
+      'Cổng chào mái 2 tầng treo chuông phía Nam mở ra đại lộ đèn lồng Tōrō giữa hai hồ hoa súng có cầu gỗ vòng cung.',
+    cameraPos: [8.2, 5.6, 14.8],
+    targetPos: [0, 0.7, 6.2],
+  },
+]
+
 export const SIDEBAR_ITEMS: SidebarSectionItem[] = [
-  { id: 'top', step: '01', label: 'Mở Màn' },
-  { id: 'chuong-2', step: '02', label: 'Đại Thụ' },
-  { id: 'chuong-3', step: '03', label: 'Khinh Khí Cầu' },
-  { id: 'chuong-4', step: '04', label: 'Quảng Trường' },
-  { id: 'doi-ngu', step: '05', label: 'Đội Ngũ' },
-  { id: 'tinh-nang', step: '06', label: 'Hệ Thống' },
-  { id: 'thu-vien', step: '07', label: 'Thư Viện' },
-  { id: 'tham-gia', step: '08', label: 'Kết Nối' },
+  { id: 'top', step: '01', label: 'Acoustic Hub' },
+  { id: 'doi-ngu', step: '02', label: 'Đội Ngũ' },
+  { id: 'tinh-nang', step: '03', label: 'Hệ Thống' },
+  { id: 'linh-vat', step: '04', label: 'Linh Vật 3D' },
+  { id: 'thu-vien', step: '05', label: 'Thư Viện' },
+  { id: 'tham-gia', step: '06', label: 'Kết Nối' },
 ]
 
 export const SERVER_CONFIG = {
@@ -373,6 +479,15 @@ export const CODEX_TABS: CodexTab[] = [
 ]
 
 export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'slime-lightbox',
+    title: 'Hộp Đèn Slime King 3D',
+    caption:
+      'Tiểu cảnh hộp đèn 5 tầng render bằng Blender 5.3 Cycles: linh vật Slime Hoàng Gia xuyên sáng, vương miện thạch anh tím và lâu đài đêm trăng khuyết.',
+    location: 'Xưởng Blender 3D',
+    image: '/media/jellyvale-slime-banner.jpg',
+    alt: 'Hộp đèn 3D cắt giấy nhiều lớp trưng bày Slime King đội vương miện vàng đính thạch anh tím trước lâu đài đêm dưới trăng khuyết',
+  },
   {
     id: 'pavilion',
     title: 'Đình Đèn Lồng Anh Đào',

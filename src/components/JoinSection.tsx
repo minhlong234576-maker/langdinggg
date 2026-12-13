@@ -55,7 +55,7 @@ export function JoinSection() {
 
           <div className="flex flex-col gap-5 border-b border-white/[0.08] pb-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="jv-eyebrow">08 · Kết Nối Cộng Đồng · Java &amp; Bedrock</p>
+              <p className="jv-eyebrow">06 · Kết Nối Cộng Đồng · Java &amp; Bedrock</p>
               <h2 className="jv-section-heading mt-3">
                 Bước vào{' '}
                 <span className="font-editorial text-[1.15em] font-normal text-[#f472b6]">

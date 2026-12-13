@@ -5,8 +5,10 @@ import { EditionSidebar } from './components/EditionSidebar'
 import { Footer } from './components/Footer'
 import { GallerySection } from './components/GallerySection'
 import { HeroSection } from './components/HeroSection'
+import { IntroPreloader } from './components/IntroPreloader'
 import { JoinSection } from './components/JoinSection'
 import { LightboxDialog, type LightboxPhoto } from './components/LightboxDialog'
+import { MascotLightboxSection } from './components/MascotLightboxSection'
 import { Navbar } from './components/Navbar'
 import { SakuraPetalRain } from './components/SakuraPetalRain'
 import { SearchPaletteDialog } from './components/SearchPaletteDialog'
@@ -153,6 +155,13 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] bg-[#050507] text-[#f5f3ef]">
+      <IntroPreloader />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-full focus:bg-[#f472b6] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#190913]"
+      >
+        Chuyển tới nội dung chính
+      </a>
       <div ref={progressRef} aria-hidden="true" className="scroll-progress-bar" />
       <SakuraPetalRain enabled={petalsEnabled} />
 
@@ -169,11 +178,8 @@ export default function App() {
       />
 
       <div className="xl:pl-[224px]">
-        <main>
-          <HeroSection
-            onOpenPreview={handleOpenSinglePreview}
-            onActiveChapterChange={setActiveSectionId}
-          />
+        <main id="main-content">
+          <HeroSection />
 
           <AdminShowcaseSection
             activeAdminId={selectedAdminId}
@@ -182,6 +188,8 @@ export default function App() {
           />
 
           <VideoCodexSection />
+
+          <MascotLightboxSection />
 
           <GallerySection onSelectItem={handleOpenGallery} />
 

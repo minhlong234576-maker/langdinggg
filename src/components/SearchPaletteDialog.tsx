@@ -1,10 +1,10 @@
 import { ArrowRight, Compass, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
+  ACOUSTIC_HUB_ZONES,
   ADMIN_MEMBERS,
   CODEX_TABS,
   GALLERY_ITEMS,
-  STORY_CHAPTERS,
 } from '../data/server'
 
 interface SearchEntry {
@@ -39,14 +39,14 @@ export function SearchPaletteDialog({
 
   const catalog = useMemo<SearchEntry[]>(() => {
     const entries: SearchEntry[] = []
-    STORY_CHAPTERS.forEach((ch) =>
+    ACOUSTIC_HUB_ZONES.forEach((zone) =>
       entries.push({
-        id: `story-${ch.id}`,
-        category: `Chương ${ch.step}`,
-        title: ch.chapterLabel,
-        subtitle: `${ch.coordinates} · ${ch.title}`,
-        targetId: ch.id === 'chuong-1' ? 'top' : ch.id,
-        previewImage: ch.image,
+        id: `hub-${zone.id}`,
+        category: `Acoustic Hub ${zone.step}`,
+        title: zone.title,
+        subtitle: `${zone.coordinates} · ${zone.joinCta}`,
+        targetId: 'top',
+        previewImage: '/media/jellyvale-acoustic-hub-poster.jpg',
       })
     )
     ADMIN_MEMBERS.forEach((member) =>
