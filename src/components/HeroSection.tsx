@@ -119,7 +119,7 @@ export function HeroSection() {
             <a
               href={SERVER_CONFIG.discordUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="jv-btn inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f5f3ef] px-6 py-3 text-sm font-semibold text-[#050507] hover:bg-white"
             >
               <DiscordLogo size={17} weight="fill" aria-hidden="true" />
@@ -159,7 +159,7 @@ export function HeroSection() {
             <a
               href={SERVER_CONFIG.discordUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-3.5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3 text-xs font-medium text-[#f472b6] transition-colors hover:text-[#f9a8d4]"
             >
               <span className="leading-relaxed">{activeZone.joinCta}</span>

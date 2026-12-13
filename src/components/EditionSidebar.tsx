@@ -65,7 +65,7 @@ export function EditionSidebar({ activeSectionId, onJump }: EditionSidebarProps)
         <a
           href={SERVER_CONFIG.discordUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="font-medium text-[#a8a39d] transition-colors hover:text-[#f472b6]"
         >
           Discord cộng đồng

@@ -136,7 +136,7 @@ export function JoinSection() {
             <a
               href={SERVER_CONFIG.discordUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="jv-btn inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f5f3ef] px-6 py-3 text-xs font-semibold text-[#050507] hover:bg-white sm:text-sm"
             >
               <DiscordLogo

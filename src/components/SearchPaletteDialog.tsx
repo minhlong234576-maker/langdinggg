@@ -154,6 +154,8 @@ export function SearchPaletteDialog({
             ref={inputRef}
             id="jv-edition-search"
             type="search"
+            maxLength={80}
+            autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm quản trị viên, chương kể chuyện, hệ thống..."

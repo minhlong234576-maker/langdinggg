@@ -69,7 +69,7 @@ export function Navbar({
           <a
             href={SERVER_CONFIG.discordUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="jv-btn inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#f5f3ef] px-4 py-2 text-xs font-semibold text-[#050507] hover:bg-white"
           >
             <DiscordLogo size={15} weight="fill" aria-hidden="true" />
